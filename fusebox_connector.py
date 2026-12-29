@@ -84,9 +84,7 @@ class FuseBoxConnector(phantom.BaseConnector):
     def _get_playbook_name(self):
         playbook_name = None
         current_container = self.get_container_id()
-        endpoint = (
-            f'rest/action_run?_filter_container="{current_container}"&_filter_status="running"&_filter_action="check fuse"&pretty&page_size=1'
-        )
+        endpoint = f'rest/action_run?_filter_container="{current_container}"&_filter_status="running"&_filter_action="check fuse"&pretty&page_size=1'
         action = self._get_rest_data(endpoint)
         if action:
             playbook_name = action[0]["_pretty_playbook"]
@@ -125,8 +123,16 @@ class FuseBoxConnector(phantom.BaseConnector):
             for row in list_data:
                 if playbook_name in row:
                     if unique_string in row:
-                        self.__print(f"[{playbook_name}, {unique_string}] found in row, tripping fuse", True)
-                        action_result.add_data({"playbook_name": playbook_name, "tripped_fuse": True, "is_duplicate": True})
+                        self.__print(
+                            f"[{playbook_name}, {unique_string}] found in row, tripping fuse", True
+                        )
+                        action_result.add_data(
+                            {
+                                "playbook_name": playbook_name,
+                                "tripped_fuse": True,
+                                "is_duplicate": True,
+                            }
+                        )
                         self.__print("tripped_fuse == True", True)
                         action_result.set_status(phantom.APP_SUCCESS, "tripped_fuse == True")
                         return phantom.APP_SUCCESS
@@ -135,7 +141,9 @@ class FuseBoxConnector(phantom.BaseConnector):
             payload = self._build_append_payload(playbook_name, unique_string)
             success = self._post_update(payload, endpoint)
             if success:
-                action_result.add_data({"playbook_name": playbook_name, "tripped_fuse": False, "is_duplicate": False})
+                action_result.add_data(
+                    {"playbook_name": playbook_name, "tripped_fuse": False, "is_duplicate": False}
+                )
                 self.__print("Successfully added new fuse", True)
                 action_result.set_status(phantom.APP_SUCCESS, "Successfully added new fuse")
                 return phantom.APP_SUCCESS
@@ -203,7 +211,9 @@ class FuseBoxConnector(phantom.BaseConnector):
                 self.__print("No list pruning required", False)
                 return action_result.set_status(phantom.APP_SUCCESS, "No list pruning required")
             if int(row[2]) > expired and list_content.index(row) > 0:
-                self.__print(f"Found earliest unexpired row at row {list_content.index(row)}", False)
+                self.__print(
+                    f"Found earliest unexpired row at row {list_content.index(row)}", False
+                )
                 list_content = list_content[list_content.index(row) :]
                 endpoint = f"rest/decided_list/{list_name}"
                 payload = json.dumps({"content": list_content})
