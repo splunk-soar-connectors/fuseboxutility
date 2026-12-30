@@ -4,7 +4,7 @@ Publisher: Mhike \
 Connector Version: 1.0.3 \
 Product Vendor: Mhike \
 Product Name: Fuse Box \
-Minimum Product Version: 4.9.0
+Minimum Product Version: 7.0.0
 
 Fuse Box is an app to help deconflict incoming events within playbooks
 
