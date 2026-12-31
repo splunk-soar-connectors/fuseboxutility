@@ -1,7 +1,7 @@
 # Fuse Box
 
 Publisher: Mhike <br>
-Connector Version: 1.1.0 <br>
+Connector Version: 1.1.1 <br>
 Product Vendor: Mhike <br>
 Product Name: Fuse Box <br>
 Minimum Product Version: 7.0.0
