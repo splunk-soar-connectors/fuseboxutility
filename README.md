@@ -1,9 +1,9 @@
 # Fuse Box
 
-Publisher: Mhike \
-Connector Version: 1.1.0 \
-Product Vendor: Mhike \
-Product Name: Fuse Box \
+Publisher: Mhike <br>
+Connector Version: 1.1.0 <br>
+Product Vendor: Mhike <br>
+Product Name: Fuse Box <br>
 Minimum Product Version: 7.0.0
 
 Fuse Box is an app to help deconflict incoming events within playbooks
@@ -20,15 +20,15 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
-[check fuse](#action-check-fuse) - Check to see if this is the first with this unique identifier \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
+[check fuse](#action-check-fuse) - Check to see if this is the first with this unique identifier <br>
 [on poll](#action-on-poll) - Clean up the custom list based on retention day count
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -43,7 +43,7 @@ No Output
 
 Check to see if this is the first with this unique identifier
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 Search the custom list for this unique identifier. If not found the identifier will be added to the list and false will be returned for tripped_fuse (and is_duplicate if you don't like all this fuse shenanigans). Otherwise it will 'trip the fuse' and return True.
@@ -72,7 +72,7 @@ summary.total_objects_successful | numeric | | |
 
 Clean up the custom list based on retention day count
 
-Type: **ingest** \
+Type: **ingest** <br>
 Read only: **False**
 
 Use the retention limit in the configuration to remove old entries from the Fuse Box custom list. Failing to schedule this polling action will prevent the list from being cleaned up over time.
@@ -89,7 +89,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
