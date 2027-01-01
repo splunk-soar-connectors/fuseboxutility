@@ -1,4 +1,4 @@
-# File: fusebox_connector.py
+# This source file is fusebox_connector.py.
 #
 # Copyright (c) Mhike, 2022-2025
 #
