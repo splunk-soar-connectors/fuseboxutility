@@ -32,11 +32,11 @@ class FuseBoxConnector(phantom.BaseConnector):
         message = "Failed to cast message to string"
         try:
             print_debug = self.get_config()["debug"]
-        except:
+        except BaseException:
             pass
         try:
             message = str(value)
-        except:
+        except BaseException:
             pass
         if is_debug and not print_debug:
             return
